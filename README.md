@@ -11,6 +11,36 @@
 * 基于 ROS2 的 BXI 硬件环境；
 * 读取手柄或键盘输入的 ROS2 遥控器节点。
 
+## 本 Fork：ELF3 坐姿触觉平衡与双臂控制
+
+本 Fork 在原有站立、行走和 ONNX 策略保持不变的前提下，新增一条独立的
+ELF3 坐姿控制链，主要包括：
+
+* 参数化椅子、骨盆/大腿/脚底接触和纯接触坐姿环境；
+* 左右座面、左右脚底共 176 单元的分布式触觉；
+* 前 15 个腰腿关节的触觉导纳与受限速度 QP；
+* 后 14 个双臂关节的 6D IK、路径规划和预览后确认执行；
+* 全局 B 样条、minimum-jerk 时间缩放和 MuJoCo 逆动力学前馈；
+* 软回臂、完整坐姿 reset、运行安全监控和可复现实验记录。
+
+完整的系统原理、代码结构、ROS 2 接口、CLI 操作和后续“行走/下蹲过程中
+叠加机械臂动作”的可行性说明见：
+
+* [坐姿稳定与双机械臂运动系统说明](docs/ELF3_SEATED_BIMANUAL_CONTROL_AND_FUTURE_WORK.md)
+* [坐姿触觉与双臂公共接口](docs/ELF3_SEATED_TACTILE_INTERFACE_SPEC.md)
+* [触觉平衡运行说明](docs/TACTILE_BALANCE.md)
+* [双臂与躯干响应验证](docs/VERIFIED_BIMANUAL_TORSO_MOTION_DEMO_20260721.md)
+* [触觉 QP 外力对照验证](docs/VERIFIED_TACTILE_QP_EXPERIMENT_20260721.md)
+
+正式坐姿实验使用：
+
+```bash
+ros2 launch bxi_example_py_elf3 example_launch_seated.py \
+  support_mode:=contact \
+  balance_controller:=tactile_qp \
+  workcell_enabled:=false
+```
+
 ## 包结构
 
 ROS2 环境和 Mujoco 的二进制 ROS2 包位于 [`bxi_ros2_pkg`](https://github.com/bxirobotics/bxi_ros2_pkg)。

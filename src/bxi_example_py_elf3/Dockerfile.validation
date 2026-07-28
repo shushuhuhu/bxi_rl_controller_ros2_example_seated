@@ -1,0 +1,28 @@
+FROM bxi-mujoco-seated:validation
+
+SHELL ["/bin/bash", "-lc"]
+
+COPY requirements-seated.txt /tmp/elf3-requirements-seated.txt
+
+RUN python3 -m pip install --no-cache-dir \
+      --requirement \
+      /tmp/elf3-requirements-seated.txt \
+    && python3 -c \
+      'import mujoco, numpy, scipy; assert mujoco.__version__ == "3.5.0"; assert numpy.__version__ == "1.24.4"'
+
+COPY . /workspace-seated/src/bxi_example_py_elf3
+
+RUN source /opt/ros/humble/setup.bash \
+    && source /opt/bxi/bxi_ros2_pkg/setup.bash \
+    && source /workspace-seated/install/setup.bash \
+    && cd /workspace-seated \
+    && colcon build --merge-install --symlink-install \
+      --packages-select bxi_example_py_elf3
+
+RUN source /opt/ros/humble/setup.bash \
+    && source /opt/bxi/bxi_ros2_pkg/setup.bash \
+    && source /workspace-seated/install/setup.bash \
+    && cd /workspace-seated \
+    && python3 -m pytest -q \
+      src/bxi_example_py_elf3/test \
+      -o cache_dir=/tmp/elf3-pytest-cache

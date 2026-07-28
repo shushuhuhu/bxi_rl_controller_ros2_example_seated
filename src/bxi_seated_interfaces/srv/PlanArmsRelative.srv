@@ -1,0 +1,14 @@
+bool move_left
+geometry_msgs/Vector3 left_delta_m
+bool move_right
+geometry_msgs/Vector3 right_delta_m
+float32 duration_sec
+---
+bool valid
+uint64 plan_id
+string error_code
+string message
+geometry_msgs/Pose left_target_torso
+geometry_msgs/Pose right_target_torso
+string path_type
+float32 estimated_duration_sec

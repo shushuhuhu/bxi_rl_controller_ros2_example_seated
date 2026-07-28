@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "delta_x": 0.08,
+    "delta_z": 0.0,
+    "duration": 4.0,
+    "baseline": 3.0,
+    "preview_pause": 2.0,
+    "hold": 5.0,
+    "output_dir": "experiment_results/verified_bimanual_torso_motion_20260721"
+  },
+  "payload_mass_each_kg": 0.5,
+  "execution": {
+    "success": true,
+    "error_code": "",
+    "message": "Cartesian target reached",
+    "left_position_error_m": 0.009877423755824566,
+    "right_position_error_m": 0.009877472184598446,
+    "left_orientation_error_deg": 1.6670018434524536,
+    "right_orientation_error_deg": 1.6670176982879639
+  },
+  "metrics": {
+    "baseline_pitch_deg": 1.8701006105585274,
+    "tilt_delta_peak_deg": 0.9075138150335496,
+    "base_delta_peak_m": 0.0076066349887182905,
+    "minimum_support_margin_m": 0.06970357534680069,
+    "maximum_qp_joint_offset_rad": 0.05105508125979864,
+    "seat_force_range_n": [
+      204.52155003629522,
+      249.15105827188071
+    ],
+    "left_foot_force_range_n": [
+      48.55162457633271,
+      59.5871715410372
+    ],
+    "right_foot_force_range_n": [
+      48.54845177593624,
+      59.58394679729397
+    ],
+    "stable_fraction": 1.0,
+    "fault_codes": []
+  }
+}

@@ -1,0 +1,6 @@
+# Keep the Ubuntu 22.04 / ROS 2 Humble NumPy ABI used by SciPy.
+numpy==1.24.4
+
+# Must match the simulator and the generated seated MJCF.  The controller uses
+# this package only for inverse dynamics; rendering remains in the BXI process.
+mujoco==3.5.0

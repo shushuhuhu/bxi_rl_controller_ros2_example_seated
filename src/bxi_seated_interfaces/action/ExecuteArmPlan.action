@@ -1,0 +1,15 @@
+uint64 plan_id
+---
+bool success
+string error_code
+string message
+float32 left_position_error_m
+float32 right_position_error_m
+float32 left_orientation_error_deg
+float32 right_orientation_error_deg
+---
+string phase
+float32 progress
+float32 support_margin_m
+float32 base_tilt_deg
+float32 max_arm_tracking_error_rad

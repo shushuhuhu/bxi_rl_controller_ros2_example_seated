@@ -23,7 +23,7 @@ def generate_launch_description():
                     {"simulation/model_file": xml_file},
                 ],
                 emulate_tty=True,
-                arguments=[("__log_level:=debug")],
+                arguments=[xml_file],
             ),
 
             Node(
@@ -37,7 +37,6 @@ def generate_launch_description():
                     {"/hot_reload": True},
                 ],
                 emulate_tty=True,
-                arguments=[("__log_level:=debug")],
             ),
         ]
     )

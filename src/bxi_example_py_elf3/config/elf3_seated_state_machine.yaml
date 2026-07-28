@@ -1,0 +1,110 @@
+initial_state: seated_hold
+graph:
+  validate: true
+  export:
+    dot: /tmp/elf3_seated_state_machine.dot
+    mermaid: /tmp/elf3_seated_state_machine.mmd
+
+remote_events:
+  bimanual_button_prepose_event:
+    slot: btn_1
+    value: 1
+  seated_hold_event:
+    slot: btn_3
+    value: 1
+  zero_torque_event:
+    slot: btn_2
+    value: 1
+  cartesian_ready_event:
+    slot: btn_11
+    value: 1
+  cartesian_execute_event:
+    slot: btn_12
+    value: 1
+  cartesian_stop_event:
+    slot: btn_13
+    value: 1
+
+transition_profiles:
+  instant:
+    duration: 0.0
+    exit_behavior: none
+    enter_behavior: none
+  seated_enable:
+    exit_duration: 0.02
+    enter_duration: 0.5
+    exit_behavior: hold_last_motor
+    enter_behavior: first_frame_ramp_kp
+    data:
+      kp_start: current
+      kd_start: target
+
+states:
+  seated_hold:
+    id: 0
+    manifest:
+      label: 坐姿保持
+      index: 0
+      group: Seated
+      icon: chair
+    behavior: SeatedHoldState
+    transitions:
+      on_event:
+        bimanual_button_prepose_event: bimanual_button_prepose
+        cartesian_ready_event: cartesian_ready
+        zero_torque_event: zero_torque
+
+  bimanual_button_prepose:
+    id: 1
+    manifest:
+      label: 双臂按钮预备位
+      index: 1
+      group: Seated
+      icon: precision_manufacturing
+    behavior: BimanualButtonPreposeState
+    transitions:
+      on_event:
+        seated_hold_event: seated_hold
+        zero_torque_event: zero_torque
+
+  zero_torque:
+    id: 2
+    manifest:
+      label: 零力矩
+      index: 1
+      group: Seated
+      icon: do_not_disturb_on
+      confirm: true
+      confirm_message: 纯接触模式下进入零力矩会导致机器人失去坐姿
+    behavior: ZeroTorqueState
+    transitions:
+      on_event:
+        seated_hold_event:
+          to: seated_hold
+          transition: seated_enable
+
+  cartesian_ready:
+    id: 3
+    manifest:
+      label: 笛卡尔目标预览
+      index: 3
+      group: Seated
+      icon: target
+    behavior: CartesianReadyState
+    transitions:
+      on_event:
+        cartesian_execute_event: cartesian_motion
+        cartesian_stop_event: seated_hold
+        zero_torque_event: zero_torque
+
+  cartesian_motion:
+    id: 4
+    manifest:
+      label: 笛卡尔轨迹执行
+      index: 4
+      group: Seated
+      icon: route
+    behavior: CartesianMotionState
+    transitions:
+      on_event:
+        cartesian_stop_event: seated_hold
